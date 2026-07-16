@@ -296,7 +296,7 @@ export default class Layer {
             };
 
             // eslint-disable-next-line no-empty
-            const tiles = transform.coveringTiles(opts);
+            const tiles = map.coveringTiles(opts);
 
             for (let i = 0; i < tiles.length; i++) {
               const tile = tiles[i];
@@ -346,7 +346,6 @@ export default class Layer {
           const wrapX = source.wrapX;
           const map = this.map as any;
           if (!map) return [];
-          const { transform } = map;
 
           const opts = {
             tileSize: tileSize ?? 256,
@@ -355,7 +354,7 @@ export default class Layer {
             roundZoom: false,
           };
 
-          const tiles = transform.coveringTiles(opts);
+          const tiles = map.coveringTiles(opts);
           const wrapTiles: TileID[] = [];
 
           for (let i = 0; i < tiles.length; i++) {
@@ -401,13 +400,13 @@ export default class Layer {
       // @ts-ignore
       const { width, height } = this.map.transform;
       // @ts-ignore
-      const utl = this.map.transform.pointCoordinate(new maplibregl.Point(0, 0));
+      const utl = this.map.transform.screenPointToMercatorCoordinate(new maplibregl.Point(0, 0));
       // @ts-ignore
-      const utr = this.map.transform.pointCoordinate(new maplibregl.Point(width, 0));
+      const utr = this.map.transform.screenPointToMercatorCoordinate(new maplibregl.Point(width, 0));
       // @ts-ignore
-      const ubl = this.map.transform.pointCoordinate(new maplibregl.Point(width, height));
+      const ubl = this.map.transform.screenPointToMercatorCoordinate(new maplibregl.Point(width, height));
       // @ts-ignore
-      const ubr = this.map.transform.pointCoordinate(new maplibregl.Point(0, height));
+      const ubr = this.map.transform.screenPointToMercatorCoordinate(new maplibregl.Point(0, height));
       const w0 = Math.floor(Math.min(utl.x, utr.x, ubl.x, ubr.x));
       const w1 = Math.floor(Math.max(utl.x, utr.x, ubl.x, ubr.x));
 

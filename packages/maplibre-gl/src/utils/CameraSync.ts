@@ -9,6 +9,7 @@ import {
   highPrecision,
 } from '@sakitam-gis/vis-engine';
 import { mercatorZfromAltitude } from './mercatorCoordinate';
+import maplibregl from 'maplibre-gl';
 
 const { degToRad, radToDeg, clamp } = utils;
 
@@ -67,12 +68,16 @@ export default class CameraSync {
     const pitch = this.map.getPitch();
     const pitchRad = degToRad(pitch);
     const bearing = this.map.getBearing();
-    const fovRad = this.map.transform._fov;
+    const fovRad = this.map.transform.fovInRadians;
     const halfFov = fovRad / 2;
     const pitchAngle = Math.cos(Math.PI / 2 - pitchRad);
     const groundAngle = Math.PI / 2 + pitchRad;
     this.cameraToCenterDistance = (0.5 / Math.tan(halfFov)) * height;
-    const point = this.map.transform.project(center);
+    const mercatorCenter = maplibregl.MercatorCoordinate.fromLngLat(center);
+    const point = {
+      x: mercatorCenter.x * worldSize,
+      y: mercatorCenter.y * worldSize,
+    };
     const rotateMap = new Matrix4().fromRotationZ(Math.PI);
     const scale = new Matrix4().fromScale(new Vector3(-worldSize, worldSize, worldSize));
     const translateMap = new Matrix4().fromTranslation(new Vector3(-point.x, point.y, 0));
